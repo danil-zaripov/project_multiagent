@@ -1,0 +1,12 @@
+{
+  "context": "Simulated retail transactions. Sales and unit price are in simulated currency units.",
+  "dataset_id": "retail",
+  "date_column": "date",
+  "objective": "Quantify quality defects and label inconsistencies, compare median units by normalized channel, and measure price\u2013sales correlation and monthly total sales with coverage.",
+  "target_column": null,
+  "task_type": "explore",
+  "units": {
+    "sales": "currency",
+    "unit_price": "currency"
+  }
+}

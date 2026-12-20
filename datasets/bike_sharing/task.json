@@ -1,0 +1,11 @@
+{
+  "context": "Daily Capital Bikeshare observations. cnt is the total daily rental count. UCI season codes are 1 spring, 2 summer, 3 fall, and 4 winter.",
+  "dataset_id": "bike_sharing",
+  "date_column": "dteday",
+  "objective": "Compare average daily rentals by season, monthly rental totals, and calendar coverage.",
+  "target_column": null,
+  "task_type": "explore",
+  "units": {
+    "cnt": "rentals"
+  }
+}

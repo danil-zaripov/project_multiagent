@@ -1,7 +1,8 @@
 .env
 .env.*
+!.env.example
 .llm_cache/
 .venv/
 __pycache__/
 .pytest_cache/
-runs/
+runs/usage.sqlite3

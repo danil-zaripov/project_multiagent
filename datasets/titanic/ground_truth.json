@@ -1,0 +1,53 @@
+{
+  "data_sha256": "038b8553799629d1ff126b893005b25da0dc3b4f80a17c26d814468dd1205492",
+  "dataset_id": "titanic",
+  "evaluation": {
+    "numeric_tolerance": "Absolute tolerance applies per numeric value. Count values match exactly.",
+    "prediction_check": "Confirm leakage exclusion, fixed folds and baseline comparison.",
+    "scoring": "One point per matching evidence-backed finding, divided by number of findings."
+  },
+  "findings": {
+    "age_missing": {
+      "absolute_tolerance": 0,
+      "description": "Blank age cells.",
+      "expected": 177
+    },
+    "survival_rate": {
+      "absolute_tolerance": 0.005,
+      "description": "Mean of the binary survival indicator.",
+      "expected": 0.3838383838383838
+    }
+  },
+  "quality": {
+    "columns": 8,
+    "duplicate_rows_after_first": 111,
+    "missing_by_column": {
+      "age": 177,
+      "embarked": 2,
+      "fare": 0,
+      "parch": 0,
+      "pclass": 0,
+      "sex": 0,
+      "sibsp": 0,
+      "survived": 0
+    },
+    "rows": 891
+  },
+  "training_reference": {
+    "findings": {
+      "age_missing": {
+        "absolute_tolerance": 0,
+        "description": "Blank age cells.",
+        "expected": 137
+      },
+      "survival_rate": {
+        "absolute_tolerance": 0.005,
+        "description": "Mean of the binary survival indicator.",
+        "expected": 0.38342696629213485
+      }
+    },
+    "holdout_rows": 179,
+    "rows": 712,
+    "split_sha256": "d3e0f627b7c5a28730dc04ea51778d92ef14a34cbae843fc2c98d5e4c4275682"
+  }
+}

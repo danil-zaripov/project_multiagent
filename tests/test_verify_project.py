@@ -32,6 +32,15 @@ def test_architecture_needs_real_handoffs(recorded, tmp_path):
     rows = verify_module.read_traces(tmp_path)
     assert verify_module.architecture(tmp_path, concept, None, True, rows)["ok"]
     for row in rows["multi"]:
+        row["roles_meta"].extend(
+            {"name": name, "allowed_tools": [], "allowed_scopes": []}
+            for name in ("extra_1", "extra_2", "extra_3")
+        )
+    assert verify_module.architecture(tmp_path, concept, None, True, rows)["ok"]
+    valid = rows["multi"][0]["handoffs"][0]
+    rows["multi"][0]["handoffs"].append({**valid, "recipient": "unknown"})
+    assert not verify_module.architecture(tmp_path, concept, None, True, rows)["ok"]
+    for row in rows["multi"]:
         row["handoffs"] = []
     assert not verify_module.architecture(tmp_path, concept, None, True, rows)["ok"]
 

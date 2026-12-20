@@ -1,0 +1,25 @@
+{
+  "context": "Physicochemical measurements and a sensory quality score for Portuguese red vinho verde.",
+  "dataset_id": "wine_quality",
+  "date_column": null,
+  "entity_column": "predictor_group",
+  "features": [
+    "fixed acidity",
+    "volatile acidity",
+    "citric acid",
+    "residual sugar",
+    "chlorides",
+    "free sulfur dioxide",
+    "total sulfur dioxide",
+    "density",
+    "pH",
+    "sulphates",
+    "alcohol"
+  ],
+  "objective": "Report median alcohol, its Pearson correlation with quality, and exact duplicates. Predict quality from physicochemical measurements.",
+  "target_column": "quality",
+  "task_type": "regress",
+  "units": {
+    "alcohol": "% volume"
+  }
+}

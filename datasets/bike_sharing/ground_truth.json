@@ -1,0 +1,79 @@
+{
+  "data_sha256": "537e98e2c8b8f53e3094d953f847788b1dc224764a4a1e538b3e1ec4e30dac8a",
+  "dataset_id": "bike_sharing",
+  "evaluation": {
+    "numeric_tolerance": "Absolute tolerance applies per numeric value. Count values match exactly.",
+    "prediction_check": null,
+    "scoring": "One point per matching evidence-backed finding, divided by number of findings."
+  },
+  "findings": {
+    "average_daily_rentals": {
+      "absolute_tolerance": 0.5,
+      "description": "Average daily total rentals by UCI season code.",
+      "expected": {
+        "1": 2604.1325966850827,
+        "2": 4992.33152173913,
+        "3": 5644.303191489362,
+        "4": 4728.162921348315
+      }
+    },
+    "missing_months": {
+      "absolute_tolerance": 0,
+      "description": "Absent calendar months within the observed period.",
+      "expected": []
+    },
+    "monthly_totals": {
+      "absolute_tolerance": 0.05,
+      "description": "Total recorded value per observed calendar month, retaining all rows.",
+      "expected": {
+        "2011-01": 38189.0,
+        "2011-02": 48215.0,
+        "2011-03": 64045.0,
+        "2011-04": 94870.0,
+        "2011-05": 135821.0,
+        "2011-06": 143512.0,
+        "2011-07": 141341.0,
+        "2011-08": 136691.0,
+        "2011-09": 127418.0,
+        "2011-10": 123511.0,
+        "2011-11": 102167.0,
+        "2011-12": 87323.0,
+        "2012-01": 96744.0,
+        "2012-02": 103137.0,
+        "2012-03": 164875.0,
+        "2012-04": 174224.0,
+        "2012-05": 195865.0,
+        "2012-06": 202830.0,
+        "2012-07": 203607.0,
+        "2012-08": 214503.0,
+        "2012-09": 218573.0,
+        "2012-10": 198841.0,
+        "2012-11": 152664.0,
+        "2012-12": 123713.0
+      }
+    }
+  },
+  "quality": {
+    "columns": 16,
+    "duplicate_rows_after_first": 0,
+    "missing_by_column": {
+      "atemp": 0,
+      "casual": 0,
+      "cnt": 0,
+      "dteday": 0,
+      "holiday": 0,
+      "hum": 0,
+      "instant": 0,
+      "mnth": 0,
+      "registered": 0,
+      "season": 0,
+      "temp": 0,
+      "weathersit": 0,
+      "weekday": 0,
+      "windspeed": 0,
+      "workingday": 0,
+      "yr": 0
+    },
+    "rows": 731
+  }
+}

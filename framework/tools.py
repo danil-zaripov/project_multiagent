@@ -12,6 +12,10 @@ from .env import BaseEnvironment
 READ, WRITE, DANGEROUS = "read", "write", "dangerous"
 
 
+class ToolInputError(ValueError):
+    """A validation error whose message is safe to include in a trace."""
+
+
 def deny_by_default(tool, args, ctx):
     return False, "правило согласования не задано"
 
@@ -100,7 +104,10 @@ class Registry:
                 data = {k: v for k, v in data.items() if k != "idempotency_key"}
             args = tool.args.model_validate(data)
         except ValidationError as exc:
-            errors = "; ".join(str(e["type"]) for e in exc.errors())
+            errors = "; ".join(
+                f"{'.'.join(map(str, e['loc']))}: {e['msg']}"
+                for e in exc.errors(include_input=False, include_url=False)
+            )
             return reject("аргументы не прошли проверку: " + errors, True)
         except (ValueError, TypeError):
             return reject("не удалось прочитать аргументы JSON", True)
@@ -127,6 +134,8 @@ class Registry:
         try:
             obs = {"result": tool.fn(ctx, args)}
             json.dumps(obs, ensure_ascii=False, allow_nan=False)
+        except ToolInputError as exc:
+            return reject(str(exc), retry=True)
         except Exception:
             return reject("ошибка исполнения инструмента")
         if key is not None:

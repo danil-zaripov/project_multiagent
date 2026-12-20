@@ -1,0 +1,11 @@
+{
+  "context": "Adult penguin measurements and species from the Palmer Archipelago.",
+  "dataset_id": "penguins",
+  "date_column": null,
+  "objective": "Report species counts, median body mass by species, and body-mass missingness.",
+  "target_column": null,
+  "task_type": "explore",
+  "units": {
+    "body_mass_g": "g"
+  }
+}

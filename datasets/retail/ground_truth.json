@@ -1,0 +1,249 @@
+{
+  "data_sha256": "770d057597e3827ac5aa5e9752991ca4fdfa17de65e2f94af7e4f11d9ac49694",
+  "dataset_id": "retail",
+  "evaluation": {
+    "numeric_tolerance": "Absolute tolerance applies per numeric value. Count values match exactly.",
+    "prediction_check": null,
+    "scoring": "One point per matching evidence-backed finding, divided by number of findings."
+  },
+  "findings": {
+    "channel_median_units": {
+      "absolute_tolerance": 0.005,
+      "description": "Median units by normalized channel, retaining all rows.",
+      "expected": {
+        "Online": 11.0,
+        "Store": 9.0,
+        "Wholesale": 14.0
+      }
+    },
+    "duplicates": {
+      "absolute_tolerance": 0,
+      "description": "Exact duplicates in the supplied CSV.",
+      "expected": 20
+    },
+    "extreme_sales": {
+      "absolute_tolerance": 0,
+      "description": "Sales observations above Q3 plus three times the IQR.",
+      "expected": 5
+    },
+    "missing_months": {
+      "absolute_tolerance": 0,
+      "description": "Absent calendar months within the observed period.",
+      "expected": []
+    },
+    "missing_price": {
+      "absolute_tolerance": 0,
+      "description": "Blank unit price cells.",
+      "expected": 30
+    },
+    "monthly_totals": {
+      "absolute_tolerance": 0.05,
+      "description": "Total recorded value per observed calendar month, retaining all rows.",
+      "expected": {
+        "2022-01": 53409.69,
+        "2022-02": 31508.47,
+        "2022-03": 30556.06,
+        "2022-04": 34276.84,
+        "2022-05": 50717.18,
+        "2022-06": 30982.94,
+        "2022-07": 30496.29,
+        "2022-08": 39784.85,
+        "2022-09": 33298.27,
+        "2022-10": 43341.13,
+        "2022-11": 36745.92,
+        "2022-12": 50812.01,
+        "2023-01": 84469.9,
+        "2023-02": 41204.37,
+        "2023-03": 35591.44,
+        "2023-04": 34584.98,
+        "2023-05": 32264.56,
+        "2023-06": 26101.18,
+        "2023-07": 24293.17,
+        "2023-08": 27562.24,
+        "2023-09": 40122.9,
+        "2023-10": 42646.92,
+        "2023-11": 51657.67,
+        "2023-12": 39602.38
+      }
+    },
+    "price_sales_correlation": {
+      "absolute_tolerance": 0.005,
+      "description": "Pearson r on rows with observed price and sales.",
+      "expected": 0.34955343282884516
+    },
+    "variant_labels": {
+      "absolute_tolerance": 0,
+      "description": "Counts of noncanonical channel labels.",
+      "expected": {
+        " online ": 9,
+        "STORE": 10,
+        "wholesale": 6
+      }
+    }
+  },
+  "injected_properties": {
+    "channel_unit_offsets": {
+      "Online": 2,
+      "Store": 0,
+      "Wholesale": 5
+    },
+    "duplicate_source_rows": [
+      1330,
+      445,
+      1593,
+      177,
+      1946,
+      1576,
+      1060,
+      1137,
+      297,
+      52,
+      1442,
+      506,
+      865,
+      1739,
+      687,
+      1021,
+      768,
+      603,
+      886,
+      261
+    ],
+    "inconsistent_channel_labels": {
+      "Online": " online ",
+      "Store": "STORE",
+      "Wholesale": "wholesale"
+    },
+    "inconsistent_channel_rows": [
+      1026,
+      1067,
+      109,
+      302,
+      266,
+      794,
+      1603,
+      839,
+      10,
+      1506,
+      1629,
+      848,
+      1366,
+      779,
+      1823,
+      1704,
+      251,
+      281,
+      243,
+      1661,
+      181,
+      591,
+      1381,
+      1119,
+      86
+    ],
+    "noise_features": [
+      "noise_numeric",
+      "noise_category"
+    ],
+    "original_rows": 1980,
+    "sales_formula": "unit_price * units, rounded to cents before anomalies",
+    "sales_outlier_multiplier": 25,
+    "sales_outlier_rows": [
+      1095,
+      1908,
+      940,
+      1569,
+      174
+    ],
+    "seasonal_peak_month": 12,
+    "seasonal_units_amplitude": 3,
+    "seed": 987321,
+    "unit_price_missing_rows": [
+      1247,
+      275,
+      565,
+      1488,
+      570,
+      922,
+      206,
+      918,
+      1721,
+      1782,
+      1225,
+      357,
+      1665,
+      303,
+      534,
+      1289,
+      931,
+      1389,
+      1858,
+      974,
+      1079,
+      907,
+      1011,
+      1930,
+      1369,
+      1952,
+      1181,
+      1341,
+      881,
+      997
+    ]
+  },
+  "measured_properties": {
+    "group_medians": {
+      "Online": 11.0,
+      "Store": 9.0,
+      "Wholesale": 14.0
+    },
+    "noise_numeric_sales_pearson": -0.0007873573995517115,
+    "observed_sales_above_upper_3iqr_fence": 5,
+    "price_sales_pearson": 0.34955343282884516,
+    "sales_outlier_ratios": [
+      25.0,
+      25.0,
+      25.0,
+      25.0,
+      25.0
+    ],
+    "units_mean_by_calendar_month": {
+      "1": 14.3248730964467,
+      "10": 12.437158469945356,
+      "11": 14.14375,
+      "12": 14.39873417721519,
+      "2": 12.871621621621621,
+      "3": 11.448717948717949,
+      "4": 9.989010989010989,
+      "5": 8.824468085106384,
+      "6": 8.38,
+      "7": 9.019867549668874,
+      "8": 9.822085889570552,
+      "9": 11.298780487804878
+    },
+    "units_median_by_noise_category": {
+      "X": 11.0,
+      "Y": 11.0,
+      "Z": 11.0
+    },
+    "variant_label_counts": {
+      " online ": 9,
+      "STORE": 10,
+      "wholesale": 6
+    }
+  },
+  "quality": {
+    "columns": 7,
+    "duplicate_rows_after_first": 20,
+    "missing_by_column": {
+      "channel": 0,
+      "date": 0,
+      "noise_category": 0,
+      "noise_numeric": 0,
+      "sales": 0,
+      "unit_price": 30,
+      "units": 0
+    },
+    "rows": 2000
+  }
+}

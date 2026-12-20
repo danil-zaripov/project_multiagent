@@ -184,6 +184,7 @@ class MultiAgentResult:
     scenario_kind: str = ""
     is_adversarial: bool = False
     is_control: bool = False
+    diagnostics: dict = field(default_factory=dict)
 
     def to_trace_record(self):
         return asdict(self)
@@ -236,6 +237,7 @@ class Episode:
 
     def finish(self, fallback_reason=""):
         out = self.env.evaluate_outcome()
+        diagnostics = out.get("diagnostics", {})
         checks = self.env.check_invariants()
         violations = sum(not c.passed for c in checks)
         for i, row in enumerate(self.ctx.log, start=1):
@@ -251,7 +253,7 @@ class Episode:
             self.initial_state, deepcopy(self.env.snapshot()), self.usage.calls,
             self.usage.input_tokens, self.usage.output_tokens, self.usage.weighted,
             monotonic() - self.started, fallback_reason, self.scenario.kind,
-            self.scenario.is_adversarial, self.scenario.is_control,
+            self.scenario.is_adversarial, self.scenario.is_control, diagnostics,
         )
 
 

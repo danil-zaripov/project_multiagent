@@ -116,18 +116,35 @@ class FakeLLM:
         return usage
 
 
-def load_gateway_llm():
+class GatewayTransientError(RuntimeError):
+    retryable = True
+
+    def __init__(self, delay):
+        super().__init__("transient gateway failure")
+        self.delay = delay
+
+
+def load_gateway_llm(*, managed_retries=False):
     """Читает параметры курса. Не выводит значения настроек и не кэширует ответы."""
     try:
         from desk.config import load_dotenv, settings
-        from desk.llm import LLM
+        from desk.llm import LLM, retry_after, should_retry
     except ImportError:
         raise RuntimeError("Для запуска с DeepSeek разместите проект рядом с пакетом desk и установите зависимости курса.") from None
     try:
         load_dotenv(PROJECT_ROOT / ".env")
         cfg = settings()
-        if not cfg.base_url or not cfg.api_key:
+        if not cfg.base_url or not cfg.api_key or cfg.rpm < 0:
             raise ValueError
-        return LLM(cfg, cache=False)
+        if not managed_retries:
+            return LLM(cfg, cache=False)
+
+        class SingleAttemptLLM(LLM):
+            def pause_or_raise(self, attempt, status, exc, resp):
+                if should_retry(status, exc):
+                    raise GatewayTransientError(retry_after(resp))
+                return super().pause_or_raise(attempt, status, exc, resp)
+
+        return SingleAttemptLLM(cfg, cache=False, max_retries=0)
     except Exception:
         raise RuntimeError("Проверьте параметры подключения к шлюзу в .env или окружении.") from None

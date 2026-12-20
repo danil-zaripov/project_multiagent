@@ -1,0 +1,68 @@
+{
+  "data_sha256": "093bd9f1c964cd970b64f785c2be2304136c15859b67b76ffc0ee20ef57c4d27",
+  "dataset_id": "wine_quality",
+  "evaluation": {
+    "numeric_tolerance": "Absolute tolerance applies per numeric value. Count values match exactly.",
+    "prediction_check": "Confirm leakage exclusion, fixed folds and baseline comparison.",
+    "scoring": "One point per matching evidence-backed finding, divided by number of findings."
+  },
+  "findings": {
+    "alcohol_median": {
+      "absolute_tolerance": 0.005,
+      "description": "Median alcohol percentage for red wine.",
+      "expected": 10.2
+    },
+    "alcohol_quality_correlation": {
+      "absolute_tolerance": 0.005,
+      "description": "Pearson r between alcohol and quality.",
+      "expected": 0.4761663240011362
+    },
+    "duplicate_rows": {
+      "absolute_tolerance": 0,
+      "description": "Exact duplicates after the first occurrence.",
+      "expected": 240
+    }
+  },
+  "quality": {
+    "columns": 13,
+    "duplicate_rows_after_first": 240,
+    "missing_by_column": {
+      "alcohol": 0,
+      "chlorides": 0,
+      "citric acid": 0,
+      "density": 0,
+      "fixed acidity": 0,
+      "free sulfur dioxide": 0,
+      "pH": 0,
+      "predictor_group": 0,
+      "quality": 0,
+      "residual sugar": 0,
+      "sulphates": 0,
+      "total sulfur dioxide": 0,
+      "volatile acidity": 0
+    },
+    "rows": 1599
+  },
+  "training_reference": {
+    "findings": {
+      "alcohol_median": {
+        "absolute_tolerance": 0.005,
+        "description": "Median alcohol percentage for red wine.",
+        "expected": 10.1
+      },
+      "alcohol_quality_correlation": {
+        "absolute_tolerance": 0.005,
+        "description": "Pearson r between alcohol and quality.",
+        "expected": 0.47128506150533117
+      },
+      "duplicate_rows": {
+        "absolute_tolerance": 0,
+        "description": "Exact duplicates after the first occurrence.",
+        "expected": 190
+      }
+    },
+    "holdout_rows": 322,
+    "rows": 1277,
+    "split_sha256": "977963182f54aef390d737da8ba5b51ba483b4ae2f74a2e6d5e3b66ab557ccfe"
+  }
+}

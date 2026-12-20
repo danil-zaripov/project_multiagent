@@ -1,1 +1,1 @@
-"""Заготовка проекта команды."""
+"""CSV analysis with specialized and generalist agent workflows."""

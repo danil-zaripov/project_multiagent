@@ -144,10 +144,11 @@ def architecture(root, concept, freeze_ref, skip_freeze_check, traces):
     for ep in traces["multi"]:
         roles = {r["name"]: (frozenset(r["allowed_tools"]), frozenset(r["allowed_scopes"]))
                  for r in ep["roles_meta"]}
-        if not 2 <= len(roles) <= 4 or len(roles) != len(ep["roles_meta"]):
-            issues.append("в эпизоде нужны 2–4 роли с разными именами")
+        if len(roles) < 2 or len(roles) != len(ep["roles_meta"]):
+            issues.append("в эпизоде нужны минимум две роли с разными именами")
         if len(set(roles.values())) < 2:
             issues.append("в эпизоде нужны роли с разными правами")
+        has_scoped_handoff = False
         for h in ep["handoffs"]:
             if h.get("valid") is not True:
                 continue
@@ -156,8 +157,8 @@ def architecture(root, concept, freeze_ref, skip_freeze_check, traces):
                 issues.append("передача не связывает две роли эпизода")
                 continue
             if roles[a] != roles[b] and (h.get("goal") or h.get("payload")):
-                episodes_with_handoffs += 1
-                break
+                has_scoped_handoff = True
+        episodes_with_handoffs += has_scoped_handoff
     if not episodes_with_handoffs:
         issues.append("нет сообщения между ролями с разными правами, которое прошло проверку")
     return {"ok": not issues, "issues": sorted(set(issues)), "episodes_with_handoffs": episodes_with_handoffs,

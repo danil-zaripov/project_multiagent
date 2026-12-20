@@ -1,0 +1,49 @@
+{
+  "data_sha256": "1867a776a83379df4219f227bb1effb967da12adb13732127c8c8d120434c29b",
+  "dataset_id": "penguins",
+  "evaluation": {
+    "numeric_tolerance": "Absolute tolerance applies per numeric value. Count values match exactly.",
+    "prediction_check": null,
+    "scoring": "One point per matching evidence-backed finding, divided by number of findings."
+  },
+  "findings": {
+    "body_mass_missing": {
+      "absolute_tolerance": 0,
+      "description": "Blank body mass cells.",
+      "expected": 2
+    },
+    "species_body_mass_median": {
+      "absolute_tolerance": 0.5,
+      "description": "Median observed body mass in grams by species.",
+      "expected": {
+        "Adelie": 3700.0,
+        "Chinstrap": 3700.0,
+        "Gentoo": 5000.0
+      }
+    },
+    "species_counts": {
+      "absolute_tolerance": 0,
+      "description": "Number of observations by species.",
+      "expected": {
+        "Adelie": 152,
+        "Chinstrap": 68,
+        "Gentoo": 124
+      }
+    }
+  },
+  "quality": {
+    "columns": 8,
+    "duplicate_rows_after_first": 0,
+    "missing_by_column": {
+      "bill_depth_mm": 2,
+      "bill_length_mm": 2,
+      "body_mass_g": 2,
+      "flipper_length_mm": 2,
+      "island": 0,
+      "sex": 11,
+      "species": 0,
+      "year": 0
+    },
+    "rows": 344
+  }
+}

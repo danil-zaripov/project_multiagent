@@ -1,0 +1,17 @@
+{
+  "context": "Seaborn Titanic passenger observations. The target survived is a binary indicator.",
+  "dataset_id": "titanic",
+  "date_column": null,
+  "features": [
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked"
+  ],
+  "objective": "Quantify age missingness and overall survival, then predict survival using embarkation-time fields.",
+  "target_column": "survived",
+  "task_type": "classify"
+}
