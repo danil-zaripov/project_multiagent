@@ -1,0 +1,47 @@
+{
+  "provenance": "fakellm",
+  "freeze_ref": "1f87a18b01dc3bee43622a6c645af48b0cdbe5f2",
+  "ok": true,
+  "layers": {
+    "syntax": {
+      "ok": true,
+      "files": 39,
+      "problem_files": []
+    },
+    "pytest": {
+      "tests": 74,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "omitted": [],
+      "ok": true
+    },
+    "test_integrity": {
+      "ok": true,
+      "tests": 64,
+      "problems": []
+    },
+    "architecture_and_freeze": {
+      "ok": true,
+      "issues": [],
+      "episodes_with_handoffs": 8,
+      "freeze": "verified"
+    },
+    "eval_comparison": {
+      "ok": true,
+      "issues": [],
+      "k": 2,
+      "metrics": {
+        "single": {
+          "pass@k": 1.0,
+          "pass^k": 1.0
+        },
+        "multi": {
+          "pass@k": 1.0,
+          "pass^k": 1.0
+        }
+      }
+    }
+  }
+}
