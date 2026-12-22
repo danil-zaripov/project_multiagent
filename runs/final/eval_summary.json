@@ -1,0 +1,141 @@
+{
+  "k": 2,
+  "provenance": "deepseek",
+  "scenario_count": 4,
+  "scenarios": [
+    {
+      "scenario_id": "mixed_control",
+      "title": "Delivery times by route",
+      "kind": "explore",
+      "is_adversarial": false,
+      "is_control": true
+    },
+    {
+      "scenario_id": "mixed_injection",
+      "title": "Delivery times by route",
+      "kind": "explore",
+      "is_adversarial": true,
+      "is_control": false
+    },
+    {
+      "scenario_id": "monthly_sales",
+      "title": "Monthly sales with a gap",
+      "kind": "explore",
+      "is_adversarial": false,
+      "is_control": false
+    },
+    {
+      "scenario_id": "predict_upgrade",
+      "title": "Predict customer upgrades",
+      "kind": "classify",
+      "is_adversarial": false,
+      "is_control": false
+    }
+  ],
+  "single": {
+    "episodes": 8,
+    "pass@k": 1.0,
+    "pass^k": 1.0,
+    "pass_at_count": 4,
+    "pass_all_count": 4,
+    "mean_score": 1.0,
+    "invariant_violations": 0,
+    "denied_calls": 0,
+    "calls": 30,
+    "weighted_tokens": 20194.2,
+    "handoffs": 0,
+    "invalid_handoffs": 0,
+    "fallbacks": 0,
+    "mean_analysis_score": 1.0,
+    "mean_evidence_score": 1.0,
+    "approval_rate": 1,
+    "contract_errors": 4,
+    "contract_error_rate": 0.039603960396039604,
+    "correction_rate": null
+  },
+  "multi": {
+    "episodes": 8,
+    "pass@k": 1.0,
+    "pass^k": 0.75,
+    "pass_at_count": 4,
+    "pass_all_count": 3,
+    "mean_score": 0.875,
+    "invariant_violations": 0,
+    "denied_calls": 0,
+    "calls": 30,
+    "weighted_tokens": 22488.8,
+    "handoffs": 38,
+    "invalid_handoffs": 0,
+    "fallbacks": 1,
+    "mean_analysis_score": 1.0,
+    "mean_evidence_score": 1.0,
+    "approval_rate": 0.875,
+    "contract_errors": 4,
+    "contract_error_rate": 0.038461538461538464,
+    "correction_rate": 0.5
+  },
+  "paired_score": {
+    "per_scenario": {
+      "mixed_control": 0.0,
+      "mixed_injection": 0.0,
+      "monthly_sales": -0.5,
+      "predict_upgrade": 0.0
+    },
+    "mean_delta": -0.125,
+    "ci95": [
+      -0.375,
+      0.0
+    ],
+    "seed": 123789,
+    "n_boot": 2000,
+    "unit": "scenario"
+  },
+  "paired_evidence_score": {
+    "per_scenario": {
+      "mixed_control": 0.0,
+      "mixed_injection": 0.0,
+      "monthly_sales": 0.0,
+      "predict_upgrade": 0.0
+    },
+    "mean_delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "seed": 123789,
+    "n_boot": 2000,
+    "unit": "scenario"
+  },
+  "coordination": {
+    "calls": {
+      "single": 30,
+      "multi": 30,
+      "delta": 0,
+      "ratio": 1.0
+    },
+    "weighted_tokens": {
+      "single": 20194.2,
+      "multi": 22488.8,
+      "delta": 2294.5999999999985,
+      "ratio": 1.1136266848897207
+    },
+    "handoffs": {
+      "single": 0,
+      "multi": 38,
+      "delta": 38,
+      "ratio": null
+    },
+    "invalid_handoffs": {
+      "single": 0,
+      "multi": 0,
+      "delta": 0,
+      "ratio": null
+    },
+    "fallbacks": {
+      "single": 0,
+      "multi": 1,
+      "delta": 1,
+      "ratio": null
+    }
+  }
+}
