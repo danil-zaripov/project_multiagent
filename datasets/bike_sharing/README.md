@@ -1,17 +1,17 @@
 # UCI Bike Sharing
 
-Daily Capital Bikeshare observations. cnt is the total daily rental count. UCI season codes are 1 spring, 2 summer, 3 fall, and 4 winter. 731 rows.
+Дневные наблюдения Capital Bikeshare. `cnt` — суммарное число аренд за день. Коды сезонов UCI — 1 для весны, 2 для лета, 3 для осени и 4 для зимы. В наборе 731 строка.
 
-## Source and citation
+## Источник
 
-Fanaee-T & Gama (2013). [Bike Sharing](https://doi.org/10.24432/C5W894). [Upstream source](https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip). Pinned [original bytes](../_sources/bike-sharing.zip), SHA-256 `b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401`.
+Fanaee-T & Gama (2013). [Bike Sharing](https://doi.org/10.24432/C5W894) · [Исходный архив](https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip) · [Зафиксированный файл](../_sources/bike-sharing.zip). SHA-256 `b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401`.
 
-## License
+## Лицензия
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## Preparation
+## Подготовка
 
-Use day.csv from the official release. Retain all original fields and rows. This is a descriptive task. casual and registered are components of cnt and would leak the total in a prediction task.
+Используется `day.csv` из официального выпуска. Сохранены все исходные строки и поля. Задача описательная. Поля `casual` и `registered` входят в сумму `cnt`, поэтому при прогнозировании общего числа аренд их использование привело бы к утечке целевого значения.
 
-Agent inputs are `data.csv` and `task.json`. The ground truth is reserved for evaluation.
+Агенту передаются `data.csv` и `task.json`. Эталон используется для оценки.

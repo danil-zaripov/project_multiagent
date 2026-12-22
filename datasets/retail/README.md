@@ -1,17 +1,17 @@
-# Synthetic retail sales
+# Синтетические розничные продажи
 
-Simulated retail transactions. Sales and unit price are in simulated currency units. 2,000 rows.
+Смоделированные розничные операции. Суммы продаж и цена единицы указаны в условных денежных единицах. В наборе 2 000 строк.
 
-## Source and citation
+## Источник
 
-Generated for this benchmark with scripts/generate_synthetic_data.py. The pristine generated source is [original.csv](original.csv).
+Данные сгенерированы для этой проверки скриптом `scripts/generate_synthetic_data.py`. Исходная выборка до изменений сохранена в [original.csv](original.csv).
 
-## License
+## Лицензия
 
-[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) for the generated data.
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) для сгенерированных данных.
 
-## Preparation
+## Подготовка
 
-Seed NumPy with 987321. Save the original simulation separately, then inject missing prices, inflated sales, label variants, and exact duplicate rows. Keep independent noise columns. The evaluator-only injection manifest uses zero-based original row indices.
+Для NumPy задано начальное значение 987321. После сохранения исходной выборки внесены пропуски цен, завышенные продажи, варианты написания категорий и точные дубликаты. Независимые шумовые признаки сохранены. Файл с изменениями доступен только при проверке и использует индексы исходных строк с нуля.
 
-Agent inputs are `data.csv` and `task.json`. The ground truth is reserved for evaluation.
+Агенту передаются `data.csv` и `task.json`. Эталон используется для оценки.

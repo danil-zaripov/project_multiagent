@@ -1,17 +1,17 @@
 # Titanic
 
-Seaborn Titanic passenger observations. The target survived is a binary indicator. 891 rows.
+Таблица наблюдений о пассажирах «Титаника» из набора Seaborn. Целевая колонка `survived` обозначает выживание. В наборе 891 строка.
 
-## Source and citation
+## Источник
 
-Seaborn data repository, Titanic passenger table. [Upstream source](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv). Pinned [original bytes](../_sources/titanic.csv), SHA-256 `81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2`.
+Репозиторий данных Seaborn, таблица пассажиров «Титаника». [Источник CSV](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv) · [Зафиксированный файл](../_sources/titanic.csv). SHA-256 `81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2`.
 
-## License
+## Лицензия
 
-The source repository gives no dataset-specific license for this CSV. Check applicable source terms before redistribution.
+В репозитории Seaborn нет отдельной лицензии для этого CSV. Перед распространением проверьте условия источника.
 
-## Preparation
+## Подготовка
 
-Keep only survived and a pre-embarkation predictor allowlist. Exclude alive, cabin deck and redundant recodings. Preserve original rows and blank cells.
+Сохраняются `survived` и признаки, известные до посадки. Колонки `alive`, палуба каюты и дублирующие кодировки исключены. Исходные строки и пустые ячейки сохранены.
 
-Agent inputs are `data.csv` and `task.json`. The ground truth is reserved for evaluation.
+Агенту передаются `data.csv` и `task.json`. Эталон используется для оценки.
