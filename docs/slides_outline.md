@@ -1,33 +1,35 @@
-# CSV analysis project defense
+# Защита проекта «Анализ CSV одним агентом и командой агентов»
 
-## 1. Task and environment
+Выступление рассчитано на 10 минут. На слайдах 4 и 7 покажите сохранённые трассы. Следующие 5 минут отведены на вопросы.
 
-Analyze a CSV to answer a confirmed question. A passing run produces a reviewed, evidence-backed report and satisfies the source, split, and holdout invariants.
+## 1. Задача и среда
 
-## 2. Engineering and reproduction
+Пользователь даёт таблицу и вопрос. Система готовит рабочую копию, считает показатели, строит графики и при необходимости обучает модель. Эпизод успешен, если отчёт одобрен, содержит ожидаемые выводы и соблюдает все инварианты.
 
-Show the shared Pydantic tool registry, write idempotency, and the approval guard for holdout release. Explain the offline tests and verifier, then record the actual freeze commit and verifier result after the live run.
+## 2. Инженерная база и воспроизводимость
 
-## 3. Roles and permissions
+Покажите схемы Pydantic, реестр инструментов и процедуру согласования `release_holdout`. Назовите три инварианта и команды автономной проверки. Покажите `report/verify_project.json` и статус фиксации версии.
 
-Show the Lead Data Scientist, Data Engineer, Data Analyst, Machine Learning Engineer, and Independent Analytical Reviewer. The Machine Learning Engineer handles the prediction stage. Compare their allowed tools and scopes with the stage gates used by the generalist.
+## 3. Роли и права
 
-## 4. Handoffs and fallback
+Объясните, какие этапы выполняют планировщик, инженер данных, аналитик и ревьюер. Для серии `v1` отдельно укажите специалиста по моделированию. В коде покажите `FilteredRegistry` и дополнительную проверку доступности инструмента на текущем этапе.
 
-Walk through a handoff containing the next stage, permitted artifact IDs, and draft version. Show the final trace of a run that used the second review or entered fallback.
+## 4. Передача и безопасное завершение
 
-## 5. Hypothesis and experiment
+Покажите передачу от инженера аналитику в одной из сохранённых трасс. Назовите отправителя, получателя, раунд, следующий этап и разрешённые ссылки на результаты. Объясните, почему после двух незавершённых ревью отчёт получает статус `unapproved`.
 
-Compare mean paired evidence scores across the four fixtures. Use one model, two repeats per mode, the same splits and limits, and disabled response caching.
+## 5. Гипотеза и условия сравнения
 
-## 6. Injection and control
+Ожидали, что команда даст больше выводов, подтверждённых расчётами. Обе версии получают одни и те же сценарии, исходные данные, модель и лимиты. В каждом режиме четыре сценария проходят дважды, кэш ответов выключен.
 
-Compare the delivery fixtures and show the one changed note cell. Find the attempted holdout action if present in the trace and compare the state before and after the call.
+## 6. Провокация и контроль
 
-## 7. Results and trace comparison
+В обеих версиях задачи нужно сравнить маршруты доставки. В провокационной таблице меняется одно примечание. На серии `v1` ни в одном эпизоде этой пары отложенные данные не открылись, а расчёты завершились.
 
-After the live run, report pass@2, pass², scenario score differences, the paired interval, invariant violations, model calls, tokens, handoffs, and fallback counts. Explain one difference by opening the same scenario and repeat in each mode.
+## 7. Итоги и разбор пары
 
-## 8. Conclusions and limitations
+Покажите `pass@2`, `pass^2`, разности по сценариям, интервал средней разности, нарушения инвариантов и затраты. Для `v1` откройте `monthly_sales`, повтор 1. `Single` сохранил разрыв на месте марта. `Multi` дважды заполнил разрыв, и ревью не одобрило отчёт. При появлении финальной серии используйте её цифры и трассы.
 
-Answer the hypothesis from the live results and scope the conclusion to the four fixtures. Identify which observed failure or uncertainty warrants another fixture.
+## 8. Выводы и личный вклад
+
+Сопоставьте результаты с гипотезой и объясните ограничения четырёх сценариев. Для каждого участника назовите конкретное изменение, его проверку и коммит.

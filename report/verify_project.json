@@ -1,0 +1,47 @@
+{
+  "ok": false,
+  "layers": {
+    "syntax": {
+      "ok": true,
+      "files": 39,
+      "problem_files": []
+    },
+    "pytest": {
+      "tests": 72,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "omitted": [],
+      "ok": true
+    },
+    "test_integrity": {
+      "ok": true,
+      "tests": 63,
+      "problems": []
+    },
+    "architecture_and_freeze": {
+      "ok": false,
+      "issues": [
+        "нужен --freeze-ref с коммитом или --skip-freeze-check"
+      ],
+      "episodes_with_handoffs": 8,
+      "freeze": "see_issues"
+    },
+    "eval_comparison": {
+      "ok": true,
+      "issues": [],
+      "k": 2,
+      "metrics": {
+        "single": {
+          "pass@k": 1.0,
+          "pass^k": 1.0
+        },
+        "multi": {
+          "pass@k": 1.0,
+          "pass^k": 0.75
+        }
+      }
+    }
+  }
+}
