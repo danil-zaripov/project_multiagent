@@ -1,6 +1,10 @@
 # Анализ CSV одним агентом и командой агентов
 
-Проект принимает CSV и вопрос пользователя. Он проверяет данные, строит таблицы и графики, собирает отчёт и при необходимости обучает модель для предсказаний. В режиме `Single` все этапы ведёт один агент. В `Multi` этапы распределены между четырьмя ролями с разными правами. Архивная серия `v1` получена на версии с пятью ролями. [Концепция](docs/concept.md) · [Задание](задание_проект.md)
+Проект принимает CSV и вопрос пользователя. Он проверяет данные, строит таблицы и графики, собирает отчёт и при необходимости обучает модель для предсказаний. В `Single` все этапы ведёт один агент. В `Multi` этапы распределены между четырьмя ролями с разными правами. [Концепция](docs/concept.md) · [Задание](задание_проект.md)
+
+## Итоги сравнения
+
+На DeepSeek выполнены четыре сценария по два раза в каждом режиме. `Single` прошёл 8 из 8 эпизодов, `Multi` — 7 из 8. Нарушений инвариантов не было. `FREEZE_REF` указывает на версию, зафиксированную до итогового прогона. Все пять слоёв проверки прошли. [Отчёт](report/REPORT.md) · [FREEZE_REF](report/FREEZE_REF) · [Результаты проверки](report/verify_project.json)
 
 ## Запуск без сети
 
@@ -13,31 +17,31 @@ python -m my_project.run_eval --out runs/offline --k 2
 python -m streamlit run my_project/app.py
 ```
 
-В Streamlit можно выбрать `Class scenarios (offline)` для одного из четырёх сценариев или `Titanic survival demo (offline)` для графика выживаемости. В `Train a Titanic survival model (offline)` выберите, как обработать пропуски возраста, обучите модель и задайте возраст и пол для предсказания. Демо использует заранее подготовленные ответы агента и локальные расчёты.
+В Streamlit доступны `Class scenarios (offline)` для сценариев проекта и `Titanic survival demo (offline)` для графика выживаемости. В `Train a Titanic survival model (offline)` можно выбрать способ обработки пропусков возраста, обучить модель и получить предсказание по возрасту и полу. Демо использует заранее подготовленные ответы агента и локальные расчёты.
 
-Для анализа своего CSV снимите отметки демо и настройте шлюз курса. Для `datasets/titanic/data.csv` можно выбрать задачу `classify`, цель `survived` и признаки `age` и `sex`. Система сравнивает базовую модель, логистическую регрессию и случайный лес на трёх разбиениях обучающей выборки. После одобрения приложение позволяет запросить предсказание или скачать модель.
+Для анализа своего CSV в Streamlit требуется настроенный шлюз курса. Для `datasets/titanic/data.csv` подходят задача `classify`, цель `survived` и признаки `age` и `sex`. Система сравнивает базовую модель, логистическую регрессию и случайный лес на трёх разбиениях обучающей выборки. После одобрения приложение позволяет запросить предсказание или скачать модель.
 
-## Разбор сохранённых прогонов
+## Разбор итоговых трасс
+
+Итоговые трассы и сводка сохранены отдельным архивом для защиты. Команды ниже читают его содержимое после распаковки в `runs/final`. Они работают без вызовов модели.
 
 ```bash
-python -m tools.inspect_traces --runs runs/v1
-python -m tools.inspect_traces --runs runs/v1 --scenario monthly_sales --repeat 1
-python tools/verify_project.py --runs runs/v1 --json
+python -m tools.inspect_traces --runs runs/final
+python -m tools.inspect_traces --runs runs/final --scenario monthly_sales --repeat 1
+python tools/verify_project.py --runs runs/final --freeze-ref "$(cat report/FREEZE_REF)" --json
 ```
 
-Первая команда сводит пары `Single` и `Multi`. Вторая показывает действия, передачу между ролями, замечания проверки и причину остановки выбранной пары. Третья сверяет трассы и метрики, запускает тесты и проверяет фиксацию версии. Она работает автономно. [Отчёт по опубликованной серии](report/REPORT.md) · [Подготовка к защите](docs/defense_questions.md)
+Скрипт показывает пары Single и Multi, вызовы инструментов, замечания проверки и причину остановки выбранной пары. `verify_project.py` сверяет метрики с трассами, проверяет фиксацию версии и запускает тесты. [План выступления](docs/slides_outline.md) · [Вопросы к защите](docs/defense_questions.md)
 
-## Итоговый прогон с DeepSeek
+## Воспроизведение серии DeepSeek
 
-Настройте локальный `.env` по `.env.example`. Укажите адрес шлюза курса, ключ и `LLM_MODEL=deepseek-flash`. Клиент отключает кэш ответов. `LLM_RPM` задаёт общий предел попыток за 60 секунд, включая повторы.
-
-Зафиксируйте концепцию, код, сценарии и тесты коммитом. Сохраните его хэш в `report/FREEZE_REF` **до** запуска. Команды для Bash:
+Для повторного прогона нужен локальный `.env` по `.env.example` с ключом курса и моделью `deepseek-flash`. Кэш ответов отключён. `LLM_RPM` ограничивает число попыток за 60 секунд с учётом повторов. Команды для Bash сверяют реализацию с зафиксированной версией и сохраняют повторный прогон в `runs/reproduction`.
 
 ```bash
 FREEZE_REF=$(cat report/FREEZE_REF)
-git diff --exit-code "$FREEZE_REF" -- framework/ my_project/ tests/ tools/ docs/concept.md CLAUDE.md
-python -m my_project.run_eval --live --out runs/final --k 2
-python tools/verify_project.py --runs runs/final --freeze-ref "$FREEZE_REF" --json > report/verify_project.json
+git diff --exit-code "$FREEZE_REF" -- framework/ my_project/ tests/ tools/ docs/concept.md CLAUDE.md &&
+  python -m my_project.run_eval --live --out runs/reproduction --k 2 &&
+  python tools/verify_project.py --runs runs/reproduction --freeze-ref "$FREEZE_REF" --json
 ```
 
-Проверьте поле `ok` в отчёте. Сохраните отдельно обе трассы и `eval_summary.json` для защиты. Для анализа финальных трасс передайте скрипту `--runs runs/final`.
+[Архивная серия `v1`](runs/v1/eval_summary.json) получена на предыдущей версии с пятью ролями.

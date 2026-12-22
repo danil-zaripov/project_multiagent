@@ -56,7 +56,7 @@ python -m my_project.run_eval --out runs/offline --k 2
 python -m streamlit run my_project/app.py
 ```
 
-Для защиты сохранены отдельно от Git файлы `eval_summary.json`, `single/traces.jsonl` и `multi/traces.jsonl`. Распакуйте их в `runs/final`, чтобы разобрать пару и повторить проверку без вызовов модели.
+Для защиты сохранены отдельно от Git файлы `eval_summary.json`, `single/traces.jsonl` и `multi/traces.jsonl`. После распаковки в `runs/final` команды ниже разбирают пару и воспроизводят проверку без вызовов модели.
 
 ```bash
 FREEZE_REF=$(cat report/FREEZE_REF)
@@ -65,7 +65,7 @@ python -m tools.inspect_traces --runs runs/final --scenario monthly_sales --repe
 python tools/verify_project.py --runs runs/final --freeze-ref "$FREEZE_REF" --json
 ```
 
-Для повторения всей серии подготовьте личные настройки шлюза по `.env.example`, затем выполните `python -m my_project.run_eval --live --out runs/final --k 2` на указанной версии. Архив `runs/v1` относится к ранней версии с пятью ролями. [Архивная сводка](../runs/v1/eval_summary.json)
+Повтор серии на зафиксированной версии использует настройки шлюза из локального `.env`. Команда `python -m my_project.run_eval --live --out runs/reproduction --k 2` сохраняет результаты повторного прогона в отдельный каталог. Архив `runs/v1` относится к ранней версии с пятью ролями. [Архивная сводка](../runs/v1/eval_summary.json)
 
 ## Вклад участников
 
