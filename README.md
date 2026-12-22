@@ -31,7 +31,7 @@ python -m tools.inspect_traces --runs runs/final --scenario monthly_sales --repe
 python tools/verify_project.py --runs runs/final --freeze-ref "$(cat report/FREEZE_REF)" --json
 ```
 
-Скрипт показывает пары Single и Multi, вызовы инструментов, замечания проверки и причину остановки выбранной пары. `verify_project.py` сверяет метрики с трассами, проверяет фиксацию версии и запускает тесты. [План выступления](docs/slides_outline.md) · [Вопросы к защите](docs/defense_questions.md)
+Скрипт показывает пары Single и Multi, вызовы инструментов, замечания проверки и причину остановки выбранной пары. `verify_project.py` сверяет метрики с трассами, проверяет фиксацию версии и запускает тесты. [План выступления](docs/slides_outline.md)
 
 ## Воспроизведение серии DeepSeek
 
