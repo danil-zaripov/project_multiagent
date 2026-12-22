@@ -94,9 +94,9 @@ ENGINEER = role(
 
 ANALYST = role(
     "analyst",
-    "Data Analyst",
-    ["analysis"],
-    ["analysis"],
+    "Data Analyst and Modeler",
+    ["analysis", "model"],
+    ["analysis", "modeling"],
     (
         "You are responsible for discovering, quantifying and "
         "communicating patterns that address the analytical objective. "
@@ -105,18 +105,8 @@ ANALYST = role(
         "comparisons and visualizations. "
         "Select methods appropriate to the variable types, observational "
         "unit, sample size and structure of the data. "
-    ),
-)
-
-ML_ENGINEER = role(
-    "ml_engineer",
-    "Machine Learning Engineer",
-    ["model"],
-    ["modeling"],
-    (
-        "You are responsible for designing and evaluating reproducible "
-        "predictive experiments using the confirmed target, prediction "
-        "objective and evaluation protocol. "
+        "On the modeling stage, use the confirmed prediction objective, "
+        "eligible features and fixed evaluation protocol. "
     ),
 )
 
@@ -137,7 +127,7 @@ STAGE_ROLE = {
     "plan": LEAD,
     "prepare": ENGINEER,
     "analysis": ANALYST,
-    "model": ML_ENGINEER,
+    "model": ANALYST,
     "lead": LEAD,
     "review": CRITIC,
 }
@@ -606,7 +596,7 @@ def execute(ep, actor, stage, operations, *, replay=False):
         "Replaying" if replay else "Executing",
         len(operations),
     )
-    # Keep training under the model role and bind it to this batch's validation result.
+    # Keep training in the modeling stage and bind it to this batch's validation result.
     automatic_training = stage == "model" and all(op.tool != "run_experiment" for op in operations)
     validated_id = None
     for operation in operations:

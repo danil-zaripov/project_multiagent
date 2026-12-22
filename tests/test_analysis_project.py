@@ -11,7 +11,7 @@ import pytest
 from framework import FakeLLM, FilteredRegistry, ToolContext
 from framework.multi_agent import Episode
 from my_project.agents import (
-    CRITIC, LEAD, ProjectHandoff, ProjectOrchestrator, build_single,
+    ANALYST, CRITIC, LEAD, Operation, ProjectHandoff, ProjectOrchestrator, build_single, execute,
 )
 from my_project.budget import BudgetedClient, DailyBudgetExhausted, RetryableRequest
 from my_project.env import ProjectEnv, digest
@@ -144,14 +144,20 @@ def test_prediction_excludes_leakage_and_releases_only_after_review():
     env, result = episode(PREDICTION, llm)
     assert result.success
     roles = {role["name"]: role for role in result.roles_meta}
-    assert set(roles) == {"lead", "engineer", "analyst", "ml_engineer", "critic"}
-    assert "run_experiment" not in roles["analyst"]["allowed_tools"]
-    assert "compare_groups" not in roles["ml_engineer"]["allowed_tools"]
-    assert any(handoff["sender"] == "analyst" and handoff["recipient"] == "ml_engineer"
-               and handoff["valid"] for handoff in result.handoffs)
-    assert any(step["role"] == "ml_engineer" and step["tool"] == "run_experiment" for step in result.steps)
+    assert set(roles) == {"lead", "engineer", "analyst", "critic"}
+    assert {"compare_groups", "run_experiment"} <= set(roles["analyst"]["allowed_tools"])
+    assert all(handoff["valid"] and handoff["sender"] != handoff["recipient"] for handoff in result.handoffs)
+    assert any(handoff["sender"] == "analyst" and handoff["recipient"] == "lead"
+               for handoff in result.handoffs)
+    assert any(step["role"] == "analyst" and step["stage"] == "model" and step["tool"] == "run_experiment"
+               for step in result.steps)
+    analysis_prompt = next(prompt(call["messages"]) for call in llm.calls
+                           if prompt(call["messages"])["stage"] == "analysis")
     model_prompt = next(prompt(call["messages"]) for call in llm.calls
                         if prompt(call["messages"])["stage"] == "model")
+    assert {"plot", "compare_groups"} <= {tool["name"] for tool in analysis_prompt["tools"]}
+    assert "run_experiment" not in {tool["name"] for tool in analysis_prompt["tools"]}
+    assert {tool["name"] for tool in model_prompt["tools"]} == {"validate_features"}
     assert model_prompt["evaluation"] == {"validation_folds": 3, "metric": "macro_f1"}
     assert env.state["input_hash"] == digest(PREDICTION.initial_state["csv"])
     assert env.active("features")["rejected"] == {"after_upgrade": "Unavailable, excluded, or reserved field"}
@@ -169,6 +175,19 @@ def test_prediction_excludes_leakage_and_releases_only_after_review():
     assert env.state["final_metrics"]["rows"] == 12
     assert "baseline" in env.state["final_metrics"]["scores"]
     assert all(check.passed for check in env.check_invariants())
+
+
+@pytest.mark.parametrize(("stage", "tool"), [("analysis", "run_experiment"), ("model", "compare_groups")])
+def test_analyst_cannot_use_tools_from_its_other_stage(stage, tool):
+    env = ProjectEnv()
+    ep = Episode(env, build_registry(), FakeLLM([]), PREDICTION, 1, "multi",
+                 ProjectOrchestrator.roles, approve_action, 10, 30_000, 2, 2)
+    assert tool in ANALYST.allowed_tools
+    completed, reason = execute(ep, ANALYST, stage, [Operation(tool=tool, args={})])
+    outcome, = ep.ctx.log
+    assert completed == set() and reason == ""
+    assert outcome["observation"]["error"] == "tool unavailable in this stage"
+    assert outcome["state_before"] == outcome["state_after"]
 
 
 def test_refusal_stops_without_another_request():
