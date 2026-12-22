@@ -1,5 +1,5 @@
 {
-  "ok": false,
+  "ok": true,
   "layers": {
     "syntax": {
       "ok": true,
@@ -7,7 +7,7 @@
       "problem_files": []
     },
     "pytest": {
-      "tests": 72,
+      "tests": 74,
       "errors": 0,
       "failures": 0,
       "skipped": 0,
@@ -17,16 +17,14 @@
     },
     "test_integrity": {
       "ok": true,
-      "tests": 63,
+      "tests": 64,
       "problems": []
     },
     "architecture_and_freeze": {
-      "ok": false,
-      "issues": [
-        "нужен --freeze-ref с коммитом или --skip-freeze-check"
-      ],
+      "ok": true,
+      "issues": [],
       "episodes_with_handoffs": 8,
-      "freeze": "see_issues"
+      "freeze": "verified"
     },
     "eval_comparison": {
       "ok": true,
